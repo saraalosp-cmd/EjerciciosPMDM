@@ -7,7 +7,7 @@ Actividad del tema **Corrutinas, efectos laterales y MVVM**.
 La aplicación muestra una lista de libros, permite borrarlos y ver la ficha de cada uno. Parte del **caso práctico** del temario que proporciona el código.
 Sobre este código se han realizado dos ejercicios:
 
-- Sustituir 'LiveData' por 'StateFlow' para gestionar el estado del ViewModel.
+- Sustituir `LiveData` por `StateFlow` para gestionar el estado del ViewModel.
 - Añadir la opción de marcar y desmarcar un libro como favorito desde su ficha, y mostrarlo en la ficha principal.
 
 ## ⚙️ Funcionalidades
@@ -21,7 +21,7 @@ Sobre este código se han realizado dos ejercicios:
 
 **Añadidas en la actividad:**
 
-- El estado de la aplicación (lista de libros, libro seleccionado y carga) se gestiona con 'StateFlow' en lugar de 'LiveData'.
+- El estado de la aplicación (lista de libros, libro seleccionado y carga) se gestiona con `StateFlow` en lugar de `LiveData`.
 - Botón en la ficha del libro para marcarlo o desmarcarlo como favorito. El texto cambia entre "Marcar favorito" y "Quitar favorito".
 - La lista principal muestra una ⭐ junto a los libros marcados como favoritos.
 - El estado de favorito se guarda en el ViewModel, así que la ficha y la lista muestran siempre lo mismo.
@@ -31,27 +31,27 @@ Sobre este código se han realizado dos ejercicios:
 - Kotlin
 - Jetpack Compose (Material 3)
 - Android Studio
-- Arquitectura MVVM con 'ViewModel'
-- 'StateFlow' y 'collectAsState()' para gestionar y observar el estado
-- Corrutinas ('viewModelScope', 'Dispatchers.IO', 'delay')
-- Navigation Compose con rutas '@Serializable'
+- Arquitectura MVVM con `ViewModel`
+- `StateFlow` y `collectAsState()` para gestionar y observar el estado
+- Corrutinas (`viewModelScope`, `Dispatchers.IO`, `delay`)
+- Navigation Compose con rutas `@Serializable`
 
 ## 🎯 Objetivo
 
-Practicar el uso de 'StateFlow' como alternativa a 'LiveData' dentro de la arquitectura MVVM, y la actualización correcta del estado: crear una lista nueva con 'map' y copias de los elementos con 'copy()', en lugar de modificarlos por dentro, para que el 'StateFlow' detecte el cambio y la interfaz se actualice.
+Practicar el uso de `StateFlow` como alternativa a `LiveData` dentro de la arquitectura MVVM, y la actualización correcta del estado: crear una lista nueva con `map` y copias de los elementos con `copy()`, en lugar de modificarlos por dentro, para que el `StateFlow` detecte el cambio y la interfaz se actualice.
 
 ## 🗂️ Estructura del proyecto
 
 El proyecto sigue la estructura MVVM:
 
-- 'model/Book.kt': clase de datos 'Book' y la lista de libros de ejemplo.
-- 'viewmodel/BookViewModel.kt': estado con 'StateFlow' y la lógica (cargar, eliminar, seleccionar y marcar como favorito).
-- 'navigation/': rutas y 'NavHost', que crea un único BookViewModel y lo comparte entre las pantallas.
-- 'ui/screens/mainscreen/': pantalla principal con la lista ('MainScreen') y la tarjeta de cada libro ('BookCard').
-- 'ui/screens/bookinfoscreen/': ficha del libro con el botón de favorito ('BookInfoScreen').
-- 'ui/screens/layout/': componentes comunes ('AppScaffold', 'AppTopBar', 'AuthorInfo').
+- `model/Book.kt`: clase de datos `Book` y la lista de libros de ejemplo.
+- `viewmodel/BookViewModel.kt`: estado con `StateFlow` y la lógica (cargar, eliminar, seleccionar y marcar como favorito).
+- `navigation/`: rutas y `NavHost`, que crea un único BookViewModel y lo comparte entre las pantallas.
+- `ui/screens/mainscreen/`: pantalla principal con la lista (`MainScreen`) y la tarjeta de cada libro (`BookCard`).
+- `ui/screens/bookinfoscreen/`: ficha del libro con el botón de favorito (`BookInfoScreen`).
+- `ui/screens/layout/`: componentes comunes (`AppScaffold`, `AppTopBar`, `AuthorInfo`).
 
-Los archivos modificados en la actividad son: 'BookViewModel.kt', 'MainScreen.kt' y 'BookInfoScreen.kt'.
+Los archivos modificados en la actividad son: `BookViewModel.kt`, `MainScreen.kt` y `BookInfoScreen.kt`.
 
 ## ▶️ Cómo ejecutarlo
 
